@@ -1,0 +1,13 @@
+{
+  "search": "다낭",
+  "category": "tours",
+  "groupSize": [
+    "private"
+  ],
+  "extras": [
+    "pickup"
+  ],
+  "minRating": "4",
+  "sortBy": "rating_high_to_low",
+  "maxItems": 50
+}
