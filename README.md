@@ -2,20 +2,23 @@
 
 Download tours, attraction tickets and activities on MyRealTrip (마이리얼트립) for any destination or keyword as JSON, CSV or Excel, with prices, ratings and booking badges.
 
+MyRealTrip is a South Korean travel platform where Korean travelers book guided tours, attraction tickets and passes.
+
 These examples use the [MyRealTrip Tours & Tickets Scraper](https://apify.com/knagymate/my-real-trip-tours-scraper), a hosted Actor on Apify. You need a free Apify account and an API token; you don't have to host anything. The repository holds client examples only, the Actor itself runs on Apify.
 
 > **Disclosure:** I am the author and maintainer of this Actor. This project is independent and is not affiliated with or endorsed by MyRealTrip.
 
 ## What you get
 
-- Price per person in Korean won and the discount shown next to it
-- Average rating, number of reviews and number of wishlist saves
-- Badges for instant confirmation, free cancellation and lowest price guarantee
-- Details such as duration, guide language and transport
-- City in English and Korean, country and country code
-- Place in the search results, ads not counted
+- **Price per person** in Korean won and the discount shown next to it (`price`, `discountPercent`)
+- **Average rating**, number of reviews and number of wishlist saves (`rating`, `reviewCount`, `wishlistCount`)
+- **Badges** for instant confirmation, free cancellation and lowest price guarantee (`instantConfirmation`, `freeCancellation`, `lowestPriceGuarantee`)
+- **Details** such as duration, guide language and transport (`attributes`)
+- **City** in English and Korean, country and country code (`city`, `cityKorean`, `country`, `countryCode`)
+- **Place in the search results**, ads not counted (`position`)
+- **Filters** for dates, category, price, rating, guide language and more (`dateFrom`, `category`, `maxPrice`, `minRating`, `guideLanguages`)
 
-All fields are described in [FIELDS.md](FIELDS.md). [sample/sample.csv](sample/sample.csv) has 60 real rows.
+[FIELDS.md](FIELDS.md) describes every input and output field, with types, defaults and allowed values. [sample/sample.csv](sample/sample.csv) has 60 real rows.
 
 ## Who it is for
 
@@ -98,21 +101,9 @@ python to_csv.py <dataset ID> results.csv
 python to_csv.py <dataset ID> results.xlsx
 ```
 
-## What it costs
-
-You pay per result plus a small start fee. ~1,000 activities ≈ $5.00 on the Free plan.
-
-| Results | Free plan | Gold plan and above, about |
-|---|---|---|
-| 50 activities | $0.25 | $0.10 |
-| 1,000 activities | $5.00 | $2.00 |
-| 10,000 activities | $50.00 | $20.00 |
-
-Prices as of December 2026; the [Store page](https://apify.com/knagymate/my-real-trip-tours-scraper) always shows the current ones. The examples stop at 50 activities, and the quick start scripts also set a $0.50 limit per run.
-
 ## Use cases
 
-Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own.
+Paste one of these inputs into the Actor's JSON input in Apify Console, or use it as the input in the scripts above. The dates are examples, so set your own. Every example stops at 50 activities or fewer.
 
 | Use case | What it does | Input | Store |
 |---|---|---|---|
@@ -123,6 +114,12 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 | Watch for new products in Jeju | The newest products first. Run it on a schedule and compare `activityId` with the last run. | [new-activities.json](examples/new-activities.json) | [Run it](https://apify.com/knagymate/my-real-trip-tours-scraper) |
 | Follow prices for one keyword | Mount Fuji tours for up to 100,000 won per person. Run it daily to follow `price` and `discountPercent`. | [keyword-price-range.json](examples/keyword-price-range.json) | [Run it](https://apify.com/knagymate/my-real-trip-tours-scraper) |
 
+## Integrations
+
+- **Make, Zapier and n8n**: add new prices to Google Sheets, or get a Slack message about a high `discountPercent`.
+- **Apify API**: start searches from your own app and load the results into your database.
+- **AI agents**: let an assistant look up Korean tour prices through the [Apify MCP server](https://mcp.apify.com).
+
 ## FAQ
 
 **What can I search for?** A city, a country or a keyword in `search`, or a MyRealTrip search page URL in `searchUrl`. The URL must come from the tours and tickets tab and contain `tab=tour`. Links to a single product page don't work. Korean names match best, but English city names such as Paris work too.
@@ -131,7 +128,7 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 
 **Which price do I get?** The price per person that the search results show, always in Korean won. It can be a starting price: some private tours are listed from about 2,000 won, so check the product page. The site filters and sorts by the price before the discount, so a discounted product can cost less than your `minPrice`.
 
-**What is not included?** Product descriptions, review texts and free time slots. Names, categories and tags are in Korean, as on the site. `attributes` (duration, guide language and so on) can be empty when you search for a keyword instead of a destination.
+**What is not included?** Product descriptions, review texts and free time slots. Names, categories and tags are in Korean, as on the site. When the search matches no city, as with a keyword or a country, `attributes` has fewer details, sometimes none, and never the guide languages.
 
 **Which formats can I export?** JSON, CSV, Excel, XML, HTML and RSS from Apify Console or the API, or CSV and Excel with `to_csv.py`.
 
@@ -144,6 +141,10 @@ Paste one of these inputs into the Actor's JSON input in Apify Console, or use i
 - [MyRealTrip Hotel Scraper](https://apify.com/knagymate/my-real-trip-hotels-scraper): stays on the same site, with prices and availability.
 - [Klook Activities Scraper](https://apify.com/knagymate/klook-activities-scraper): tours, tickets and prices on Klook.
 - [WAUG Reviews Scraper](https://apify.com/knagymate/waug-reviews-scraper): reviews of tours and attractions on WAUG.
+
+## Support
+
+Found a bug or need another field? Open an issue on the [Issues tab of the Actor](https://apify.com/knagymate/my-real-trip-tours-scraper/issues). The [Store page](https://apify.com/knagymate/my-real-trip-tours-scraper) also shows the current price.
 
 ## License
 
